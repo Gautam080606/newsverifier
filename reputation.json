@@ -1,0 +1,6 @@
+{
+  "bbc.com": "reliable",
+  "nytimes.com": "reliable",
+  "theonion.com": "satire",
+  "example-fake-news.com": "unreliable"
+}

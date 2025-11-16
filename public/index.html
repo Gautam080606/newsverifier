@@ -1,0 +1,204 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>News verifier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&family=Fira+Mono&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary: #2471f3;
+        --secondary: #007aff;
+        --success: #24d17f;
+        --danger: #fa4d56;
+        --bg-light: #f5f7fa;
+        --bg-dark: #111d2d;
+        --shadow: 0 4px 32px rgba(24,40,72,0.12);
+        --radius: 14px;
+        --border: 2px solid #e1e5ee;
+      }
+
+      body {
+        font-family: ' linear-Gradient', Arial, system-ui;
+        background: linear-gradient(100deg, #e0e7ff, #fff 70%);
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 0 32px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: background 0.8s;
+      }
+
+      h1 {
+        background: linear-gradient (90deg, var(--primary), var(--success));
+        color: red;
+        background-clip: text;
+        -webkit-background-clip: text;
+        font-size: 2.9rem;
+        font-weight: 700;
+        letter-spacing: -1px;
+        margin-bottom: 14px;
+        margin-top: 0;
+        text-shadow: 0 4px 24px rgba(24,40,72,0.12);
+      }
+
+      p {
+        color: #50577a;
+        font-size: 1.16rem;
+        margin-bottom: 10px;
+      }
+
+      .card {
+        background: srgb  white(224, 219, 219);
+        border: var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        margin-top: 24px;
+        padding: 26px 32px 32px 32px;
+        width: 100%;
+        max-width: 520px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: box-shadow 0.3s;
+      }
+
+      input, textarea {
+        width: 100%;
+        padding: 14px;
+        margin: 10px 0;
+        font-size: 1.08rem;
+        border: 1.5px solid #dde2ee;
+        border-radius: var(--radius);
+        transition: border 0.3s, box-shadow 0.3s;
+        background: #fafdff;
+        resize: vertical;
+        font-family: inherit;
+      }
+      input:focus, textarea:focus {
+        border: 2px solid var(--primary);
+        outline: none;
+        box-shadow: 0 2px 16px rgba(36,113,243, 0.08);
+      }
+
+      textarea {
+        font-size: 1.08rem;
+        min-height: 110px;
+        max-height: 250px;
+        font-family: 'Fira Mono', monospace;
+      }
+
+      .input-label {
+        font-weight: 600;
+        color: var(--primary);
+        margin-top: 13px;
+        margin-bottom: 3px;
+        letter-spacing: 0.2px;
+      }
+
+      button {
+        padding: 11px 24px;
+        margin: 6px 0 15px 0;
+        font-weight: 700;
+        font-size: 1.06rem;
+        color: white;
+        background: linear-gradient(93deg, var(--primary), var(--secondary) 90%);
+        border: none;
+        border-radius: var(--radius);
+        box-shadow: 0 3px 9px rgba(36,113,243, 0.08);
+        cursor: pointer;
+        transition: background 0.24s, box-shadow 0.22s;
+        outline: none;
+      }
+      button:hover, button:focus {
+        background: linear-gradient(85deg, #125acf, #41df93 120%);
+        box-shadow: 0 4px 20px rgba(36,113,243, 0.10);
+      }
+
+      .divider {
+        margin: 20px 0;
+        text-align: center;
+        font-size: 1.24rem;
+        color: #888fa8;
+        font-weight: 600;
+        letter-spacing: 0.08rem;
+      }
+
+      .output-anim {
+        animation: fadeIn 0.88s;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px);}
+        to   { opacity: 1; transform: translateY(0);}
+      }
+
+      #output {
+        margin-top: 24px;
+        padding: 18px 14px 8px 14px;
+        border-radius: var(--radius);
+        box-shadow: 0 2px 24px rgba(36,113,243, 0.05);
+        min-height: 30px;
+        font-size: 1.2rem;
+        background: #f7faff;
+        transition: background 0.2s;
+        font-family: 'Fira Mono', monospace;
+        color: #182450;
+        word-break: break-word;
+      }
+
+      /* Fun background accent blob */
+      body:before {
+        content: '';
+        position: absolute;
+        top: 80px;
+        left: -180px;
+        width: 480px;
+        height: 480px;
+        background: radial-gradient(circle at 60% 60%, #dbd8fb44 64%, #e0ebff00 100%);
+        z-index: 0;
+        filter: blur(8px);
+        pointer-events: none;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 600px) {
+        html, body {
+          padding: 0;
+        }
+        .card {
+          padding: 18px 8px 24px 8px;
+        }
+        body:before {
+          display: none;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>📰 News Verifier 2.0</h1>
+      <p>Instantly check the credibility of any news story. Paste a URL or the article’s text—one click does it all!</p>
+
+      <div class="input-label">Paste article URL</div>
+      <input id="url" placeholder="https://example.com/article" autocomplete="off" />
+      <button id="checkUrl">🔎 Verify URL</button>
+
+      <div class="divider">— or —</div>
+
+      <div class="input-label">Paste article text</div>
+      <textarea id="text" rows="6" placeholder="Paste article text here"></textarea>
+      <button id="checkText">📄 Verify Text</button>
+
+      <div id="output"></div>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
